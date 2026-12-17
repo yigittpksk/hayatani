@@ -396,8 +396,8 @@ document.querySelectorAll('input[name="tab"]').forEach(t =>
     {
       soru: ["Kanayan yaradaki ilk temiz bez kanla dolarsa ne yapılmalıdır?", "If the first clean cloth on a bleeding wound soaks through, what should you do?"],
       secenekler: [
-        ["A) İlk bez çıkarılıp kolonya dökülür", "A) Remove it and pour alcohol on the wound"],
-        ["B) Yara açık bırakılır", "B) Leave the wound open to air"],
+        ["A) İlk bez çıkarılıp yaraya kolonya dökülür", "A) Remove it and pour cologne on the wound"],
+        ["B) İlk bez atılıp yara açık bırakılır", "B) Discard the pad and leave the wound open"],
         ["C) İlk bez kaldırılmadan üstüne yeni bez konup baskıya devam edilir", "C) Leave it in place, add a new pad on top, and keep pressing"]
       ],
       dogru: 2,
@@ -408,17 +408,17 @@ document.querySelectorAll('input[name="tab"]').forEach(t =>
       secenekler: [
         ["A) Doğrudan buz bastırılır", "A) Apply ice directly"],
         ["B) 15–20 dk serin akan su altında tutulur", "B) Cool under running water for 15–20 minutes"],
-        ["C) Diş macunu veya yağ sürülür", "C) Apply toothpaste or oil"]
+        ["C) Diş macunu, salça veya yoğurt sürülür", "C) Apply toothpaste, tomato paste, or yogurt"]
       ],
       dogru: 1,
-      aciklama: ["Serin akan su ısıyı dokudan güvenle uzaklaştırır; buz, diş macunu ve yağ hasarı artırır.", "Cool running water safely removes heat; ice, toothpaste, and oils worsen damage."]
+      aciklama: ["Serin akan su ısıyı dokudan güvenle uzaklaştırır; buz, diş macunu ve yoğurt hasarı artırır.", "Cool running water safely removes heat; ice, toothpaste, and yogurt worsen damage."]
     },
     {
       soru: ["Kol veya bacakta kırık şüphesi varsa doğru ilk yardım uygulaması hangisidir?", "What is the proper first aid for a suspected arm or leg fracture?"],
       secenekler: [
         ["A) Kemik elle düzeltilip yerine oturtulmaya çalışılır", "A) Straighten and push the bone back into place"],
         ["B) Bulunduğu pozisyonda bir alt ve bir üst eklemi içerecek şekilde sabitlenir", "B) Immobilize as found including the joints above and below"],
-        ["C) Sıcak su ile masaj yapılır", "C) Massage firmly with hot water"]
+        ["C) Şişlik inmesi için sıcak su ile masaj yapılır", "C) Massage firmly with hot water"]
       ],
       dogru: 1,
       aciklama: ["Kırık uzuv düzeltilmeye çalışılmaz; bulunduğu pozisyonda atelle sabitlenir.", "Never try to realign a broken limb; splint it in the position found."]
@@ -432,6 +432,46 @@ document.querySelectorAll('input[name="tab"]').forEach(t =>
       ],
       dogru: 2,
       aciklama: ["Bebeklerde karına bası yapılmaz; 5 sırt vuruşu ve 2 parmakla 5 göğüs basısı uygulanır.", "Never press an infant's abdomen; alternate 5 back blows and 5 two-finger chest thrusts."]
+    },
+    {
+      soru: ["Bayılan ve normal solunumu olan bir kişiye hangisi uygulanmalıdır?", "What should be done for someone who fainted and is breathing normally?"],
+      secenekler: [
+        ["A) Kolonya koklatılıp yüzüne soğuk su çarpılır", "A) Give cologne to smell and splash cold water"],
+        ["B) Sırtüstü yatırılıp sıkan giysiler gevşetilir ve ayakları 30 cm kaldırılır", "B) Lay flat, loosen tight clothing, and elevate legs 30 cm"],
+        ["C) Hemen oturtulup şekerli su içirilir", "C) Sit them upright immediately and give sugary water"]
+      ],
+      dogru: 1,
+      aciklama: ["Kolonya ve su çarpma yanlıştır; ortam havalandırılır, sırtüstü yatırılıp ayaklar 30 cm kaldırılır.", "Cologne and splashing water are wrong; provide fresh air, lay flat, and elevate legs 30 cm."]
+    },
+    {
+      soru: ["Burun kanamasında baş hangi pozisyonda tutulmalıdır?", "How should the head be positioned during a nosebleed?"],
+      secenekler: [
+        ["A) Baş hafifçe öne eğilip burun kanatlarına 5–10 dk baskı yapılır", "A) Lean slightly forward and pinch the soft nose for 5–10 minutes"],
+        ["B) Baş geriye doğru yaslanıp burun içine pamuk tıkanır", "B) Tilt the head backward and stuff cotton inside"],
+        ["C) Kişi sırtüstü yatırılıp ayakları yukarı kaldırılır", "C) Lay the person flat and elevate their legs"]
+      ],
+      dogru: 0,
+      aciklama: ["Başı geriye eğmek kanın genze akmasına yol açar; hafifçe öne eğip burun kanatlarına baskı yapılır.", "Tilting back sends blood down the throat; lean slightly forward and pinch the soft nose."]
+    },
+    {
+      soru: ["Nöbet geçiren veya bilinci kapanan kişinin ağzına cisim koymak doğru mudur?", "Is it right to place an object in the mouth of someone having a seizure?"],
+      secenekler: [
+        ["A) Evet, dilini ısırmaması için kaşık veya bez sıkıştırılır", "A) Yes, place a spoon or cloth so they don't bite their tongue"],
+        ["B) Evet, çene zorla açılıp parmakla dili tutulur", "B) Yes, force the jaw open and hold the tongue"],
+        ["C) Hayır, ağza hiçbir şey konmaz; başı korunur, nöbet bitince yan yatırılır", "C) No, never put anything in the mouth; protect the head and roll onto their side once safe"]
+      ],
+      dogru: 2,
+      aciklama: ["Çeneyi zorlamak veya ağza cisim sokmak diş kırılmasına ve boğulmaya yol açar; baş korunur ve yan yatırılır.", "Forcing the jaw or inserting objects causes injury or choking; protect the head and use the recovery position."]
+    },
+    {
+      soru: ["Temizlik maddesi veya kimyasal içen zehirlenme şüphelisine hangisi yapılmaz?", "What should NEVER be done for someone who swallowed a chemical or cleaning agent?"],
+      secenekler: [
+        ["A) 112 Acil veya 114 UZEM aranır", "A) Call 112 Emergency Services or 114 Poison Control"],
+        ["B) Kişi zorla kusturulup süt veya yoğurt içirilir", "B) Force vomiting and give milk or yogurt"],
+        ["C) İçilen maddenin ambalajı sağlık ekibi için saklanır", "C) Keep the product container for medical responders"]
+      ],
+      dogru: 1,
+      aciklama: ["Kimyasal ve yakıcı maddelerde kusturmak yemek borusunu ikinci kez yakar; süt/yoğurt içirilmez, 112/114 aranır.", "Inducing vomiting burns the esophagus a second time; never give milk/yogurt, call 112/114."]
     }
   ];
 
@@ -446,7 +486,7 @@ document.querySelectorAll('input[name="tab"]').forEach(t =>
       const sonuc = el("div", "", "quiz-sonuc");
       sonuc.append(
         el("h3", [`Skor: ${dogruSayisi} / ${SORULAR.length} (%${yuzde})`, `Score: ${dogruSayisi} / ${SORULAR.length} (${yuzde}%)`], "quiz-skor-deger"),
-        el("p", dogruSayisi >= 5
+        el("p", dogruSayisi >= 8
           ? ["Harika! Temel ilk yardım adımlarına oldukça hakimsiniz.", "Great job! You have a strong grasp of basic first aid steps."]
           : ["İyi bir başlangıç! Görsel rehberi ve döner kartları inceleyip tekrar deneyebilirsiniz.", "Good start! Review the visual guide and flashcards, then try again."])
       );
