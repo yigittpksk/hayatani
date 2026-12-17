@@ -1,0 +1,33 @@
+/* 08-footer.css temel alınarak oluşturuldu */
+.footer {
+  display: grid;
+  gap: 2rem;
+  padding: 3rem 1.5rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  background: #142646;
+  color: #cbd5e1;
+}
+.footer h3 { margin: 0 0 .75rem; font-size: 1rem; color: #fff; }
+.footer p { margin: 0; font-size: .92rem; }
+.footer ul { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; font-size: .92rem; }
+.footer a { color: inherit; text-decoration: none; transition: color .2s; }
+.footer ul a:hover { color: #fff; }
+.social { display: flex; gap: .6rem; }
+.social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #243b66;
+  font-weight: 700;
+  font-size: .85rem;
+  transition: background .2s, transform .2s;
+}
+.social a:hover { background: #3b6fd0; color: #fff; transform: translateY(-3px); }
+.copy {
+  grid-column: 1 / -1;
+  padding-top: 1rem;
+  border-top: 1px solid #243b66;
+  font-size: .85rem;
+}

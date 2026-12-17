@@ -1,0 +1,142 @@
+/* 02-navbar.css ve 11-toggle-tema.css temel alınarak oluşturuldu */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .65rem 1.5rem;
+  background: rgba(20, 38, 70, .96);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 18px rgba(11, 19, 36, .18);
+}
+
+.logo { margin-right: auto; color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; white-space: nowrap; }
+
+.menu { display: flex; align-items: center; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+.menu a { display: block; padding: .48rem .75rem; border-radius: 8px; color: #e2e8f0; text-decoration: none; font-weight: 500; font-size: .92rem; white-space: nowrap; transition: background .2s; }
+.menu a:hover { background: #244b85; color: #fff; }
+
+.dropdown { position: relative; }
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 190px;
+  list-style: none;
+  margin: 0;
+  padding: .4rem;
+  background: var(--kart);
+  border: 1px solid var(--sinir);
+  border-radius: 10px;
+  box-shadow: 0 10px 25px #0003;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+.submenu a { color: var(--yazi); }
+.submenu a:hover { background: var(--acik-vurgu); color: var(--yazi); }
+.dropdown:hover .submenu, .dropdown:focus-within .submenu { opacity: 1; visibility: visible; transform: none; }
+
+.toggle { position: absolute; opacity: 0; pointer-events: none; }
+.burger { display: none; color: #fff; font-size: 1.5rem; cursor: pointer; padding: .2rem .4rem; }
+.toggle:focus-visible + .burger { outline: 2px solid #93c5fd; }
+
+/* Üst menüdeki tema anahtarı (11-toggle-tema) ve dil butonu */
+.kontroller { display: flex; align-items: center; gap: .6rem; flex-shrink: 0; }
+.tema-kutu { display: flex; align-items: center; gap: .4rem; color: #e2e8f0; font-size: .8rem; font-weight: 600; }
+
+#theme, #lang { position: absolute; opacity: 0; pointer-events: none; }
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  border-radius: 99px;
+  background: #334e7c;
+  cursor: pointer;
+  transition: background .25s;
+}
+.switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px #0004;
+  transition: transform .25s;
+}
+#theme:checked + .switch { background: #6096f0; }
+#theme:checked + .switch::before { transform: translateX(20px); }
+#theme:focus-visible + .switch { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+.dil-btn {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 99px;
+  background: #243b66;
+  cursor: pointer;
+  font-size: .74rem;
+  font-weight: 700;
+  user-select: none;
+}
+.dil-btn span { padding: .2rem .5rem; border-radius: 99px; color: #cbd5e1; transition: background .2s, color .2s; }
+.dil-btn .d-tr { background: #fff; color: #142646; }
+body:has(#lang:checked) .dil-btn .d-tr { background: transparent; color: #cbd5e1; }
+body:has(#lang:checked) .dil-btn .d-en { background: #fff; color: #142646; }
+
+.btn-acil {
+  padding: .42rem .85rem;
+  border-radius: 99px;
+  background: #c81e1e;
+  color: #fff;
+  text-decoration: none;
+  font-size: .84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .2s;
+}
+.btn-acil:hover { background: #a61717; }
+
+@media (max-width: 1020px) {
+  .tema-yazi { display: none; }
+}
+
+@media (max-width: 900px) {
+  .navbar { padding: .65rem 1rem; }
+  .burger { display: block; order: 3; }
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: .75rem 1rem;
+    background: #142646;
+    border-top: 1px solid #243b66;
+    box-shadow: 0 14px 28px rgba(11, 19, 36, .35);
+  }
+  .toggle:checked ~ .menu { display: flex; }
+  .submenu { position: static; opacity: 1; visibility: visible; transform: none; background: transparent; border: none; box-shadow: none; padding-left: 1rem; }
+  .submenu a { color: #cbd5e1; }
+}
+
+@media (max-width: 480px) {
+  .navbar { gap: .4rem; padding: .55rem .75rem; }
+  .logo { font-size: 1rem; gap: .35rem; }
+  .logo-gif { width: 28px; height: 28px; }
+  .kontroller { gap: .38rem; }
+  .dil-btn span { padding: .18rem .4rem; }
+  .switch { width: 38px; height: 22px; }
+  .switch::before { width: 16px; height: 16px; }
+  #theme:checked + .switch::before { transform: translateX(16px); }
+  .btn-acil { padding: .35rem .65rem; font-size: .78rem; }
+}

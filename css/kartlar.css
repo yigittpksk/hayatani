@@ -1,0 +1,102 @@
+/* 20-filtreli-kartlar.css ve 16-donen-kart.css temel alınarak oluşturuldu */
+
+/* Kategori Filtreleri (20-filtreli-kartlar) */
+.board { display: flex; flex-wrap: wrap; gap: .5rem; }
+.board > input { position: absolute; opacity: 0; pointer-events: none; }
+.board > label {
+  padding: .5rem 1.1rem;
+  border: 2px solid var(--sinir);
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: .9rem;
+  background: var(--kart);
+  color: var(--soluk);
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.board > label:hover { border-color: var(--vurgu); color: var(--yazi); }
+.board > input:checked + label { background: var(--ana); border-color: var(--ana); color: #fff; }
+.board > input:focus-visible + label { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+/* Dönen Kart Grid'i (16-donen-kart) */
+.cards {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.25rem;
+}
+
+.flip {
+  display: block;
+  height: 245px;
+  perspective: 900px;
+  outline: none;
+  cursor: pointer;
+  animation: pop .3s ease;
+}
+.flip input { position: absolute; opacity: 0; pointer-events: none; }
+
+.inner {
+  position: relative;
+  display: block;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .6s;
+}
+.flip:has(input:checked) .inner { transform: rotateY(180deg); }
+.flip:hover .front { border-color: var(--vurgu); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.35rem;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.front {
+  background: var(--kart);
+  color: var(--yazi);
+  border: 1px solid var(--sinir);
+}
+.back {
+  background: #142646;
+  color: #f8f9fb;
+  border: 2px solid #244b85;
+  transform: rotateY(180deg);
+}
+body:has(#theme:checked) .back { background: #1b325e; border-color: #6096f0; }
+
+.tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: .18rem .65rem;
+  border-radius: 99px;
+  font-size: .75rem;
+  font-weight: 700;
+  background: var(--acik-vurgu);
+  color: var(--vurgu);
+}
+.back .tag { background: rgba(255, 255, 255, .15); color: #dbeafe; }
+
+.soru-metin { font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.cevap-baslik { display: block; font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: .35rem; }
+.cevap-metin { display: block; font-size: .89rem; color: #d2dcf0; line-height: 1.45; }
+.ipucu { font-size: .78rem; color: var(--soluk); border-top: 1px solid var(--sinir); padding-top: .6rem; }
+.back .ipucu { color: #9fb2d4; border-top-color: rgba(255, 255, 255, .15); }
+
+@keyframes pop { from { opacity: 0; transform: scale(.96); } }
+
+/* Kategori filtre kuralları (20-filtreli-kartlar) */
+#f-solunum:checked ~ .cards .flip:not([data-cat="solunum"]),
+#f-yanik:checked   ~ .cards .flip:not([data-cat="yanik"]),
+#f-kanama:checked  ~ .cards .flip:not([data-cat="kanama"]) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .inner, .flip { animation: none; transition: none; }
+}

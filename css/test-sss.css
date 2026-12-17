@@ -1,0 +1,135 @@
+/* Adım Adım Kısa Test ve Sık Sorulan Sorular (09-accordion.css) */
+
+/* Adım Adım Kısa Test */
+.quiz-kart {
+  max-width: 740px;
+  background: var(--kart);
+  border: 1px solid var(--sinir);
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(20, 38, 70, .05);
+}
+.quiz-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .75rem;
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--vurgu);
+}
+.quiz-bar {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--yumusak);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+.quiz-bar-ic {
+  height: 100%;
+  background: var(--vurgu);
+  border-radius: 99px;
+  transition: width .3s ease;
+}
+.quiz-soru {
+  margin: 0 0 1rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--yazi);
+}
+.quiz-secenekler {
+  display: grid;
+  gap: .6rem;
+}
+.quiz-secenek {
+  width: 100%;
+  text-align: left;
+  padding: .78rem 1rem;
+  border: 1.5px solid var(--sinir);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--yazi);
+  font: inherit;
+  font-size: .94rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.quiz-secenek:hover:not(:disabled) {
+  border-color: var(--vurgu);
+  background: var(--acik-vurgu);
+}
+.quiz-secenek:disabled { cursor: default; }
+.quiz-secenek.dogru {
+  border-color: #166534;
+  background: #dcfce7;
+  color: #14532d;
+  font-weight: 700;
+}
+.quiz-secenek.yanlis {
+  border-color: #991b1b;
+  background: #fee2e2;
+  color: #7f1d1d;
+  font-weight: 700;
+}
+body:has(#theme:checked) .quiz-secenek.dogru {
+  border-color: #34d399;
+  background: #102b24;
+  color: #a7f3d0;
+}
+body:has(#theme:checked) .quiz-secenek.yanlis {
+  border-color: #f87171;
+  background: #2c151b;
+  color: #fecaca;
+}
+.quiz-alt {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.15rem;
+}
+.quiz-sonuc {
+  text-align: center;
+  padding: 1rem .5rem;
+  display: grid;
+  gap: .85rem;
+  justify-items: center;
+}
+.quiz-skor-deger {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--vurgu);
+  margin: 0;
+}
+.quiz-sonuc p {
+  margin: 0;
+  color: var(--soluk);
+  max-width: 480px;
+}
+
+/* Sık Sorulan Sorular (09-accordion.css) */
+.faq { max-width: 760px; display: grid; gap: .65rem; }
+.faq details { border: 1px solid var(--sinir); border-radius: 12px; background: var(--kart); overflow: hidden; }
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "▾"; transition: transform .25s; }
+.faq summary:hover { background: var(--acik-vurgu); }
+.faq summary:focus-visible { outline: 3px solid #93c5fd; outline-offset: -3px; }
+.faq details[open] summary::after { transform: rotate(180deg); }
+.faq details[open] { border-color: var(--vurgu); }
+.faq .content { padding: 0 1.1rem 1rem; color: var(--soluk); font-size: .93rem; animation: down .25s ease; }
+.faq .content p { margin: 0; }
+@keyframes down { from { opacity: 0; transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq .content, .faq summary::after, .quiz-bar-ic { animation: none; transition: none; }
+}

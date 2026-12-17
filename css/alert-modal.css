@@ -1,0 +1,69 @@
+/* 04-alert.css ve 05-modal.css temel alınarak oluşturuldu */
+
+/* Alert Kutuları (04-alert) */
+.alert {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 1rem auto 0;
+  padding: .9rem 1rem;
+  color: var(--c);
+  background: var(--bg-a);
+  border: 1px solid var(--c);
+  border-radius: 12px;
+}
+.alert.success { --c: #166534; --bg-a: #dcfce7; }
+.alert.error   { --c: #991b1b; --bg-a: #fee2e2; }
+.alert.warning { --c: #92400e; --bg-a: #fef3c7; }
+
+body:has(#theme:checked) .alert.success { --c: #86efac; --bg-a: #102b24; }
+body:has(#theme:checked) .alert.error   { --c: #fca5a5; --bg-a: #2c151b; }
+body:has(#theme:checked) .alert.warning { --c: #fcd34d; --bg-a: #2b2110; }
+
+.alert p { flex: 1; margin: 0; font-size: .92rem; }
+.alert .icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-weight: 700;
+}
+body:has(#theme:checked) .alert .icon { color: #0b1324; }
+.alert .close { cursor: pointer; font-size: 1.5rem; line-height: 1; opacity: .7; }
+.alert .close:hover { opacity: 1; }
+.dismiss { position: absolute; opacity: 0; pointer-events: none; }
+.alert:has(.dismiss:checked) { display: none; }
+
+/* 112 Popup Modal (05-modal :target tekniği) */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #0b1324cc;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+.modal:target { opacity: 1; visibility: visible; }
+.overlay { position: absolute; inset: 0; }
+.dialog {
+  position: relative;
+  width: min(92%, 460px);
+  padding: 1.6rem;
+  background: var(--kart);
+  color: var(--yazi);
+  border: 1px solid var(--sinir);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px #0006;
+  transform: scale(.92);
+  transition: transform .3s;
+}
+.modal:target .dialog { transform: none; }
+.dialog h2 { margin: 0 0 .8rem; font-size: 1.3rem; }
+.dialog ol { margin: 0 0 1.25rem; padding-left: 1.2rem; display: grid; gap: .5rem; font-size: .94rem; }

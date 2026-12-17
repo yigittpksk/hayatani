@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HayatAni - İnteraktif ve Görsel Destekli İlk Yardım Rehberi</title>
+  <link rel="icon" type="image/gif" href="img/logo.gif">
+  <meta name="description" content="Temel ilk yardım konusunda genel bilgilendirme ve farkındalık amacıyla hazırlanmış görsel destekli ilk yardım rehberi, canlı CPR metronomu ve yakın sağlık kurumları haritası.">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/alert-modal.css">
+  <link rel="stylesheet" href="css/rehber.css">
+  <link rel="stylesheet" href="css/kartlar.css">
+  <link rel="stylesheet" href="css/test-sss.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/ekler.css">
+</head>
+<body>
+
+  <!-- ÜST MENÜ (02-navbar + 11-toggle-tema) -->
+  <nav class="navbar">
+    <a class="logo" href="#ust"><img class="logo-gif" src="img/logo.gif" alt="HayatAni logosu"> HayatAni</a>
+    <input type="checkbox" id="menu-toggle" class="toggle">
+    <label for="menu-toggle" class="burger" aria-label="Menüyü aç/kapat">☰</label>
+
+    <ul class="menu">
+      <li><a href="#ust"><span class="tr">Ana Sayfa</span><span class="en">Home</span></a></li>
+      <li class="dropdown">
+        <a href="#rehber" aria-haspopup="true"><span class="tr">Rehber ▾</span><span class="en">Guide ▾</span></a>
+        <ul class="submenu">
+          <li><a href="#rehber"><span class="tr">Müdahale Adımları</span><span class="en">First Aid Steps</span></a></li>
+          <li><a href="#galeri"><span class="tr">Görsel Galeri</span><span class="en">Visual Gallery</span></a></li>
+          <li><a href="#kartlar"><span class="tr">Dönen Kartlar</span><span class="en">Flashcards</span></a></li>
+        </ul>
+      </li>
+      <li><a href="#araclar"><span class="tr">Araçlar &amp; CPR</span><span class="en">Tools &amp; CPR</span></a></li>
+      <li><a href="#test"><span class="tr">Kısa Test</span><span class="en">Quiz</span></a></li>
+      <li><a href="#harita"><span class="tr">Harita</span><span class="en">Map</span></a></li>
+      <li><a href="#sss"><span class="tr">SSS</span><span class="en">FAQ</span></a></li>
+      <li><a href="#kaynaklar"><span class="tr">Kaynaklar</span><span class="en">Sources</span></a></li>
+    </ul>
+
+    <div class="kontroller">
+      <input type="checkbox" id="lang">
+      <label class="dil-btn" for="lang" title="Türkçe / English">
+        <span class="d-tr">TR</span>
+        <span class="d-en">EN</span>
+      </label>
+
+      <div class="tema-kutu">
+        <input type="checkbox" id="theme">
+        <label class="switch" for="theme" aria-label="Koyu tema"></label>
+        <span class="tema-yazi"><span class="tr">Koyu</span><span class="en">Dark</span></span>
+      </div>
+      <a href="#modal-112" class="btn-acil">112</a>
+    </div>
+  </nav>
+
+  <!-- 112 ACİL ÇAĞRI PENCERESİ (05-modal) -->
+  <div id="modal-112" class="modal" role="dialog" aria-labelledby="modal-title">
+    <a href="#" class="overlay" aria-label="Kapat"></a>
+    <div class="dialog">
+      <h2 id="modal-title">
+        <span class="tr">112 Acil Çağrı Rehberi</span>
+        <span class="en">112 Emergency Call Guide</span>
+      </h2>
+      <ol>
+        <li><span class="tr"><strong>Net konum verin:</strong> Mahalle, cadde, bina numarası veya bilinen bir noktayı söyleyin.</span><span class="en"><strong>Give your exact location:</strong> Share the street, building number, or nearest landmark.</span></li>
+        <li><span class="tr"><strong>Olayı kısaca açıklayın:</strong> Boğulma, yanık, trafik kazası, bayılma veya kanama gibi durumu belirtin.</span><span class="en"><strong>Describe the situation:</strong> State whether it is choking, a burn, crash, fainting, or bleeding.</span></li>
+        <li><span class="tr"><strong>Yaralı durumunu bildirin:</strong> Kaç kişi etkilendi, bilinç ve solunum durumu nasıl?</span><span class="en"><strong>Report casualty status:</strong> Number of people injured, consciousness, and breathing.</span></li>
+        <li><span class="tr"><strong>Telefonu ilk siz kapatmayın:</strong> Operatör onaylayana kadar hatta kalın.</span><span class="en"><strong>Do not hang up first:</strong> Stay on the line until the dispatcher confirms.</span></li>
+      </ol>
+      <div class="hero-butonlar">
+        <a href="tel:112" class="btn acil-btn"><span class="tr">📞 112'yi Ara</span><span class="en">📞 Call 112</span></a>
+        <a href="#" class="btn ikincil"><span class="tr">Kapat</span><span class="en">Close</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="ust">
+
+    <!-- HERO BÖLÜMÜ -->
+    <section class="hero">
+      <div class="kapsayici hero-ic">
+        <div>
+          <span class="hero-rozet">
+            <span class="tr">Bilgilendirme &amp; Farkındalık Amaçlı · Resmî Kılavuzlar Referans Alınmıştır</span>
+            <span class="en">Awareness &amp; Information · Based on Official First Aid Guidelines</span>
+          </span>
+          <h1>
+            <span class="tr">Doğru ilk müdahale, kritik saniyelerde hayat kurtarır.</span>
+            <span class="en">The right first response saves lives in critical seconds.</span>
+          </h1>
+          <p>
+            <span class="tr">Resmi bilgilendirme videolarıyla desteklenen 8 temel ilk yardım başlığı, sesli okuma özellikli etkileşimli rehber, canlı CPR ritim metronomu ve yakın sağlık kurumları haritasıyla temel adımları inceleyin.</span>
+            <span class="en">Explore essential first aid steps through 8 visual topics with official videos, a voice-enabled interactive guide, a live CPR metronome, and a nearby health facilities map.</span>
+          </p>
+          <div class="hero-butonlar">
+            <a href="#rehber" class="btn"><span class="tr">Görsel Rehbere Başla</span><span class="en">Open Visual Guide</span></a>
+            <a href="#araclar" class="btn ikincil"><span class="tr">Araçlar &amp; CPR</span><span class="en">Tools &amp; CPR</span></a>
+            <a href="#modal-112" class="btn acil-btn"><span class="tr">112 Çağrı Rehberi</span><span class="en">112 Call Guide</span></a>
+          </div>
+        </div>
+
+        <div class="hero-kutu">
+          <h3><span class="tr">İlk Yardımın 3 Temel Adımı (K-B-K)</span><span class="en">3 Core Steps of First Aid</span></h3>
+          <ol class="kbk-liste">
+            <li>
+              <span class="kbk-no">1</span>
+              <div>
+                <strong><span class="tr">Koruma</span><span class="en">Protect</span></strong>
+                <small><span class="tr">Önce kendi ve olay yerinin güvenliğini sağla.</span><span class="en">Secure yourself and the scene first.</span></small>
+              </div>
+            </li>
+            <li>
+              <span class="kbk-no">2</span>
+              <div>
+                <strong><span class="tr">Bildirme (112)</span><span class="en">Alert (112)</span></strong>
+                <small><span class="tr">Sakin kalıp adresi ve durumu hızlıca bildir.</span><span class="en">Report location and condition calmly.</span></small>
+              </div>
+            </li>
+            <li>
+              <span class="kbk-no">3</span>
+              <div>
+                <strong><span class="tr">Kurtarma</span><span class="en">Care</span></strong>
+                <small><span class="tr">Doğru ve bilinçli ilk yardım müdahalesi uygula.</span><span class="en">Apply calm, proper first aid care.</span></small>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- KAPATILABİLİR UYARI BANDI (04-alert) -->
+      <div class="kapsayici">
+        <div class="alert warning">
+          <input type="checkbox" id="a-acil" class="dismiss">
+          <span class="icon" aria-hidden="true">!</span>
+          <p>
+            <span class="tr"><strong>Önemli Hatırlatma:</strong> Bu site genel bilgilendirme ve farkındalık amaçlıdır; tıbbi tedavi yerine geçmez. Hayati tehlike oluşturan her acil durumda ilk olarak 112 Acil Çağrı Merkezi aranmalıdır.</span>
+            <span class="en"><strong>Important Reminder:</strong> This site is for general awareness and information only; it is not medical treatment. In any life-threatening emergency, always call 112 Emergency Services first.</span>
+          </p>
+          <label for="a-acil" class="close" aria-label="Kapat">×</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- KAYAR BİLGİ BANDI (KESİNTİSİZ SONSUZ AKIŞ) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-grup">
+          <span>HayatAni</span><span class="ayrac">+</span>
+          <span><span class="tr">112 Acil Çağrı Merkezi</span><span class="en">112 Emergency Call Line</span></span><span class="ayrac">+</span>
+          <span><span class="tr">Bilinçli İlk Yardım Hayat Kurtarır</span><span class="en">Conscious First Aid Saves Lives</span></span><span class="ayrac">+</span>
+          <span><span class="tr">Koruma · Bildirme · Kurtarma</span><span class="en">Protect · Alert · Care</span></span><span class="ayrac">+</span>
+          <span>HayatAni</span><span class="ayrac">+</span>
+          <span><span class="tr">112 Acil Çağrı Merkezi</span><span class="en">112 Emergency Call Line</span></span><span class="ayrac">+</span>
+          <span><span class="tr">Bilinçli İlk Yardım Hayat Kurtarır</span><span class="en">Conscious First Aid Saves Lives</span></span><span class="ayrac">+</span>
+          <span><span class="tr">Koruma · Bildirme · Kurtarma</span><span class="en">Protect · Alert · Care</span></span><span class="ayrac">+</span>
+          <span>HayatAni</span><span class="ayrac">+</span>
+          <span><span class="tr">112 Acil Çağrı Merkezi</span><span class="en">112 Emergency Call Line</span></span><span class="ayrac">+</span>
+          <span><span class="tr">Bilinçli İlk Yardım Hayat Kurtarır</span><span class="en">Conscious First Aid Saves Lives</span></span><span class="ayrac">+</span>
+          <span><span class="tr">Koruma · Bildirme · Kurtarma</span><span class="en">Protect · Alert · Care</span></span><span class="ayrac">+</span>
+        </div>
+        <div class="marquee-grup" aria-hidden="true">
+          <span>HayatAni</span><span class="ayrac">+</span>
+          <span><span class="tr">112 Acil Çağrı Merkezi</span><span class="en">112 Emergency Call Line</span></span><span class="ayrac">+</span>
+          <span><span class="tr">Bilinçli İlk Yardım Hayat Kurtarır</span><span class="en">Conscious First Aid Saves Lives</span></span><span class="ayrac">+</span>
+          <span><span class="tr">Koruma · Bildirme · Kurtarma</span><span class="en">Protect · Alert · Care</span></span><span class="ayrac">+</span>
+          <span>HayatAni</span><span class="ayrac">+</span>
+          <span><span class="tr">112 Acil Çağrı Merkezi</span><span class="en">112 Emergency Call Line</span></span><span class="ayrac">+</span>
+          <span><span class="tr">Bilinçli İlk Yardım Hayat Kurtarır</span><span class="en">Conscious First Aid Saves Lives</span></span><span class="ayrac">+</span>
+          <span><span class="tr">Koruma · Bildirme · Kurtarma</span><span class="en">Protect · Alert · Care</span></span><span class="ayrac">+</span>
+          <span>HayatAni</span><span class="ayrac">+</span>
+          <span><span class="tr">112 Acil Çağrı Merkezi</span><span class="en">112 Emergency Call Line</span></span><span class="ayrac">+</span>
+          <span><span class="tr">Bilinçli İlk Yardım Hayat Kurtarır</span><span class="en">Conscious First Aid Saves Lives</span></span><span class="ayrac">+</span>
+          <span><span class="tr">Koruma · Bildirme · Kurtarma</span><span class="en">Protect · Alert · Care</span></span><span class="ayrac">+</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BÖLÜM 1: SEKMELİ GÖRSEL REHBER (6 SENARYO) -->
+    <section id="rehber" class="bolum">
+      <div class="kapsayici">
+        <div class="baslik">
+          <h2><span class="tr">Görsel İlk Yardım Rehberi</span><span class="en">Visual First Aid Guide</span></h2>
+          <p><span class="tr">Senaryoyu seçerek adım adım müdahale sırasını, görsel şemayı ve Türk Kızılay resmi eğitim videosunu inceleyin.</span><span class="en">Choose a scenario to review the diagram, step-by-step response timeline, and official training video.</span></p>
+        </div>
+
+        <div class="tabs">
+          <input type="radio" name="tab" id="t1" checked><label for="t1"><span class="tr">Boğulma (Heimlich)</span><span class="en">Choking (Heimlich)</span></label>
+          <input type="radio" name="tab" id="t2"><label for="t2"><span class="tr">Kalp Masajı (CPR)</span><span class="en">CPR Support</span></label>
+          <input type="radio" name="tab" id="t3"><label for="t3"><span class="tr">Yanık Müdahalesi</span><span class="en">Burn Care</span></label>
+          <input type="radio" name="tab" id="t4"><label for="t4"><span class="tr">Şiddetli Kanama</span><span class="en">Severe Bleeding</span></label>
+          <input type="radio" name="tab" id="t5"><label for="t5"><span class="tr">Kırık, Çıkık &amp; Burkulma</span><span class="en">Fractures &amp; Sprains</span></label>
+          <input type="radio" name="tab" id="t6"><label for="t6"><span class="tr">Bayılma &amp; Bilinç Kaybı</span><span class="en">Fainting &amp; Coma</span></label>
+          <input type="radio" name="tab" id="t7"><label for="t7"><span class="tr">Suni Teneffüs</span><span class="en">Rescue Breathing</span></label>
+          <input type="radio" name="tab" id="t8"><label for="t8"><span class="tr">Zehirlenme</span><span class="en">Poisoning</span></label>
+
+          <!-- Sekme 1 -->
+          <div class="panel" id="p1">
+            <div class="panel-gorsel">
+              <img src="img/heimlich2.jpg" alt="Heimlich manevrası şeması">
+              <p><span class="tr">Tam tıkanmada 5 sırt vuruşu ve 5 karına bası uygulanır.</span><span class="en">Alternate 5 back blows and 5 abdominal thrusts.</span></p>
+              <div class="video-alani" data-video="Cd5N7umxL7M" data-baslik="Türk Kızılay - Tam Tıkanmada İlk Yardım"></div>
+            </div>
+            <div class="panel-icerik">
+              <h3><span class="tr">Hava Yolu Tam Tıkanması (Heimlich)</span><span class="en">Complete Airway Obstruction</span></h3>
+              <p><span class="tr">Önce kısmi/tam tıkanma ayrımını yapın: kişi öksürebiliyorsa müdahale etmeyin, öksürmeye teşvik edin. Nefes alamıyor, konuşamıyor ve öksüremiyorsa (tam tıkanma) hemen 112'yi aratıp başlayın.</span><span class="en">First distinguish partial vs. complete choking: if they can cough, encourage coughing without intervening. If unable to breathe, talk, or cough, have someone call 112 and start immediately.</span></p>
+              <ol class="timeline">
+                <li><time><span class="tr">1. Adım</span><span class="en">Step 1</span></time><p><span class="tr">Kişiyi göğsünden destekleyerek öne doğru eğin.</span><span class="en">Support their chest and lean them forward.</span></p></li>
+                <li><time><span class="tr">2. Adım</span><span class="en">Step 2</span></time><p><span class="tr">İki kürek kemiği arasına avuç içiyle 5 kez sırt vuruşu yapın.</span><span class="en">Give 5 firm back blows between the shoulder blades.</span></p></li>
+                <li><time><span class="tr">3. Adım</span><span class="en">Step 3</span></time><p><span class="tr">Arkasına geçip yumruğunuzu göbek deliğinin üstüne yerleştirin.</span><span class="en">Stand behind and place a fist just above the navel.</span></p></li>
+                <li><time><span class="tr">4. Adım</span><span class="en">Step 4</span></time><p><span class="tr">İçe ve yukarı 5 kez kuvvetlice bastırın; bilinç kapanırsa 112'yi arayıp CPR'a geçin.</span><span class="en">Give 5 inward-upward thrusts; if unconscious, call 112 and start CPR.</span></p></li>
+              </ol>
+              <div class="bebek-not">
+                <h4><span class="tr">Bebeklerde Tam Tıkanma (0–1 Yaş) — Görsel, Video ve Adımlar</span><span class="en">Infant Complete Choking (0–1 Year) — Visual, Video &amp; Steps</span></h4>
+                <div class="bebek-medya">
+                  <img src="img/bebek_heimlich.jpg" alt="Bebeklerde tam tıkanmada ilk yardım şeması" loading="lazy">
+                  <div>
+                    <ol>
+                      <li><span class="tr">Bebeği kolunuzun üzerine yüzüstü yatırın, başını gövdesinden hafifçe aşağıda tutun ve çenesini destekleyin.</span><span class="en">Lay the infant face-down along your forearm with head lower than the body, supporting the jaw.</span></li>
+                      <li><span class="tr">İki kürek kemiği arasına bileğinizin iç kısmıyla <strong>5 kez hafifçe sırt vuruşu</strong> yapın.</span><span class="en">Give <strong>5 gentle back blows</strong> between the shoulder blades using the heel of your hand.</span></li>
+                      <li><span class="tr">Cisim çıkmazsa bebeği diğer kolunuza sırtüstü çevirin; göğüs ortasına <strong>2 parmakla 5 kez göğüs basısı</strong> uygulayın.</span><span class="en">Flip face-up onto your other forearm and give <strong>5 chest thrusts using 2 fingers</strong> at the center of the chest.</span></li>
+                      <li><span class="tr"><strong>Karına bası (Heimlich) bebeklerde ASLA yapılmaz!</strong> Cisim çıkana kadar 5+5 döngüsünü sürdürün; bilinç kapanırsa 112'yi arayıp bebek CPR'a geçin.</span><span class="en"><strong>NEVER perform abdominal thrusts on infants!</strong> Repeat 5+5 until cleared; if unconscious, call 112 and start infant CPR.</span></li>
+                    </ol>
+                    <div class="video-alani" data-video="lIh-V5GLHHI" data-baslik="Türk Kızılay - Bebek Tıkanmalarında İlk Yardım"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="alert error">
+                <span class="icon" aria-hidden="true">!</span>
+                <p><span class="tr"><strong>Asla Yapmayın:</strong> Kişi öksürebiliyorsa sırtına vurmayın veya su içirmeyin.</span><span class="en"><strong>Never Do This:</strong> If they can cough, do not slap their back or give water.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sekme 2 -->
+          <div class="panel" id="p2">
+            <div class="panel-gorsel">
+              <img src="img/cpr2.jpg" alt="Kalp masajı CPR şeması" loading="lazy">
+              <p><span class="tr">Sert zeminde 30 göğüs basısı, dakikada 100–120 ritimle uygulanır.</span><span class="en">30 chest compressions on a firm surface at 100–120/min.</span></p>
+              <div class="video-alani" data-video="pXt_Rc7HOAg" data-baslik="Türk Kızılay - Yetişkinlerde Temel Yaşam Desteği"></div>
+            </div>
+            <div class="panel-icerik">
+              <h3><span class="tr">Temel Yaşam Desteği (Yetişkin CPR)</span><span class="en">Basic Life Support (Adult CPR)</span></h3>
+              <p><span class="tr">Bilinç ve normal solunum yoksa 112'yi aratıp hemen başlayın.</span><span class="en">If unresponsive with no normal breathing, call 112 and start CPR.</span></p>
+              <ol class="timeline">
+                <li><time><span class="tr">1. Adım</span><span class="en">Step 1</span></time><p><span class="tr">Omuzlarına dokunup seslenerek bilinç kontrolü yapın, tepki yoksa 112'yi aratın.</span><span class="en">Check responsiveness by tapping shoulders and calling 112.</span></p></li>
+                <li><time><span class="tr">2. Adım</span><span class="en">Step 2</span></time><p><span class="tr">Baş-çene pozisyonu verip 10 saniye solunumu kontrol edin.</span><span class="en">Tilt head, lift chin, and check breathing for 10 seconds.</span></p></li>
+                <li><time><span class="tr">3. Adım</span><span class="en">Step 3</span></time><p><span class="tr">Göğüs ortasına dik kollarla 5 cm derinlikte 30 göğüs basısı yapın.</span><span class="en">Deliver 30 compressions at the chest center, 5 cm deep with straight arms.</span></p></li>
+                <li><time><span class="tr">4. Adım</span><span class="en">Step 4</span></time><p><span class="tr">Eğitimliyseniz 2 suni solunum verin; 112 gelene kadar kesintisiz sürdürün.</span><span class="en">Give 2 rescue breaths if trained, and continue until help arrives.</span></p></li>
+              </ol>
+              <div class="bebek-not">
+                <span class="tr"><strong>Çocuk ve Bebek Farkı:</strong> Çocuklarda (1–8 yaş) tek elin topuğuyla 5 cm; bebeklerde (0–1 yaş) iki parmakla yaklaşık 4 cm derinlikte bası yapılır. Yalnızsanız 112'yi aramadan önce 5 tur (yaklaşık 2 dk) temel yaşam desteği uygulanır.</span>
+                <span class="en"><strong>Child &amp; Infant Difference:</strong> Use one hand for children (1–8 yrs, ~5 cm) and two fingers for infants (0–1 yr, ~4 cm). If alone, perform 5 cycles (~2 min) before leaving to call 112.</span>
+              </div>
+              <div class="alert error">
+                <span class="icon" aria-hidden="true">!</span>
+                <p><span class="tr"><strong>Asla Yapmayın:</strong> Yumuşak yatakta kalp masajı yapmayın; düz ve sert zemine alın.</span><span class="en"><strong>Never Do This:</strong> Do not perform CPR on a soft bed; use a firm flat surface.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sekme 3 -->
+          <div class="panel" id="p3">
+            <div class="panel-gorsel">
+              <img src="img/yanik2.jpg" alt="Yanık ilk yardımı şeması" loading="lazy">
+              <p><span class="tr">Yanık bölge 15–20 dakika serin akan su altında tutulur.</span><span class="en">Cool the burn under running water for 15–20 minutes.</span></p>
+              <div class="video-alani" data-video="VVV0aZyAYzs" data-baslik="Türk Kızılay - Yanıklarda İlk Yardım"></div>
+            </div>
+            <div class="panel-icerik">
+              <h3><span class="tr">Isı Yanıklarında İlk Yardım</span><span class="en">First Aid for Thermal Burns</span></h3>
+              <p><span class="tr">İlk dakikalarda doğru soğutma doku hasarını büyük ölçüde azaltır.</span><span class="en">Early cooling significantly limits tissue damage and pain.</span></p>
+              <ol class="timeline">
+                <li><time><span class="tr">1. Adım</span><span class="en">Step 1</span></time><p><span class="tr">Bölgeyi hemen 15–20 dakika serin/ılık akan su altında tutun.</span><span class="en">Hold under cool running tap water for 15–20 minutes.</span></p></li>
+                <li><time><span class="tr">2. Adım</span><span class="en">Step 2</span></time><p><span class="tr">Şişme başlamadan yüzük, saat ve bilezikleri nazikçe çıkarın.</span><span class="en">Remove rings, watches, and tight items before swelling starts.</span></p></li>
+                <li><time><span class="tr">3. Adım</span><span class="en">Step 3</span></time><p><span class="tr">Temiz, steril ve tüy bırakmayan bezle gevşekçe örtün.</span><span class="en">Cover loosely with a clean, sterile non-stick dressing.</span></p></li>
+                <li><time><span class="tr">4. Adım</span><span class="en">Step 4</span></time><p><span class="tr">Yüz, el, eklem veya geniş yanıklarda acil sağlık yardımı alın.</span><span class="en">Seek medical care for face, hand, joint, or large burns.</span></p></li>
+              </ol>
+              <div class="alert error">
+                <span class="icon" aria-hidden="true">!</span>
+                <p><span class="tr"><strong>Asla Yapmayın:</strong> Su kabarcıklarını patlatmayın; buz, diş macunu veya yoğurt sürmeyin.</span><span class="en"><strong>Never Do This:</strong> Do not pop blisters or apply ice, toothpaste, or yogurt.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sekme 4 -->
+          <div class="panel" id="p4">
+            <div class="panel-gorsel">
+              <img src="img/kanama2.jpg" alt="Şiddetli kanamada doğrudan baskı şeması" loading="lazy">
+              <p><span class="tr">Temiz bezle doğrudan baskı uygulayın ve uzvu kalp üstüne kaldırın.</span><span class="en">Apply direct pressure with clean cloth and elevate the limb.</span></p>
+              <div class="video-alani" data-video="gPi5v0BEAF0" data-baslik="Türk Kızılay - Dış Kanamalarda İlk Yardım"></div>
+            </div>
+            <div class="panel-icerik">
+              <h3><span class="tr">Dış Kanamaların Kontrolü</span><span class="en">Controlling External Bleeding</span></h3>
+              <p><span class="tr">Temel amaç pıhtılaşmayı bozmadan kan kaybını hızla durdurmaktır.</span><span class="en">Stop blood loss quickly without disturbing clot formation.</span></p>
+              <ol class="timeline">
+                <li><time><span class="tr">1. Adım</span><span class="en">Step 1</span></time><p><span class="tr">Yara üzerine temiz bir bezle doğrudan ve sabit baskı uygulayın.</span><span class="en">Press firmly and directly on the wound with a clean pad.</span></p></li>
+                <li><time><span class="tr">2. Adım</span><span class="en">Step 2</span></time><p><span class="tr">İlk bez kanla ıslanırsa kaldırmadan üzerine yeni bez koyun.</span><span class="en">If soaked, layer another pad on top without removing the first.</span></p></li>
+                <li><time><span class="tr">3. Adım</span><span class="en">Step 3</span></time><p><span class="tr">Kırık şüphesi yoksa kanayan uzvu kalp seviyesinin üstüne kaldırın.</span><span class="en">Elevate the limb above heart level if no fracture is suspected.</span></p></li>
+                <li><time><span class="tr">4. Adım</span><span class="en">Step 4</span></time><p><span class="tr">Kanama durmuyorsa veya şok belirtisi varsa hemen 112'yi arayın.</span><span class="en">Call 112 immediately if bleeding persists or shock signs appear.</span></p></li>
+              </ol>
+              <div class="alert error">
+                <span class="icon" aria-hidden="true">!</span>
+                <p><span class="tr"><strong>Asla Yapmayın:</strong> Yaraya saplanmış yabancı cisimleri çıkarmaya çalışmayın.</span><span class="en"><strong>Never Do This:</strong> Never remove objects embedded in a wound.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sekme 5 -->
+          <div class="panel" id="p5">
+            <div class="panel-gorsel">
+              <img src="img/kirik.jpg" alt="Kırık ve çıkık sabitleme şeması" loading="lazy">
+              <p><span class="tr">Kırık uzuv bir alt ve bir üst eklemi kapsayacak şekilde sabitlenir.</span><span class="en">Immobilize the injured limb including the joints above and below.</span></p>
+              <div class="video-alani" data-video="zPizGkqD1JI" data-baslik="Türk Kızılay - Kırık Anında İlk Yardım"></div>
+            </div>
+            <div class="panel-icerik">
+              <h3><span class="tr">Kırık, Çıkık ve Burkulmalarda İlk Yardım</span><span class="en">First Aid for Fractures, Dislocations &amp; Sprains</span></h3>
+              <p><span class="tr">Amaç, yaralı bölgenin hareketini engelleyerek damar ve sinir hasarını önlemektir.</span><span class="en">Prevent movement of the injured area to avoid blood vessel and nerve damage.</span></p>
+              <ol class="timeline">
+                <li><time><span class="tr">1. Adım</span><span class="en">Step 1</span></time><p><span class="tr">Yaralıyı gereksiz yere hareket ettirmeyin; bölgedeki saat ve yüzükleri çıkarın.</span><span class="en">Avoid moving the casualty unnecessarily; remove watches and rings before swelling.</span></p></li>
+                <li><time><span class="tr">2. Adım</span><span class="en">Step 2</span></time><p><span class="tr">Kırık veya çıkığı bulunduğu pozisyonda, bir alt ve bir üst eklemi içerecek şekilde atelle sabitleyin.</span><span class="en">Splint the limb as found, stabilizing both the joint above and below.</span></p></li>
+                <li><time><span class="tr">3. Adım</span><span class="en">Step 3</span></time><p><span class="tr">Burkulma ve şişliklerde cilde doğrudan değdirmeden bezle sarılı soğuk kompres uygulayın.</span><span class="en">For sprains and swelling, apply a cloth-wrapped cold pack and elevate gently.</span></p></li>
+                <li><time><span class="tr">4. Adım</span><span class="en">Step 4</span></time><p><span class="tr">Açık kırık varsa yarayı temiz bezle gevşekçe örtüp derhal 112'yi arayın.</span><span class="en">For open fractures, cover loosely with sterile gauze and call 112 immediately.</span></p></li>
+              </ol>
+              <div class="alert error">
+                <span class="icon" aria-hidden="true">!</span>
+                <p><span class="tr"><strong>Asla Yapmayın:</strong> Kırık ya da çıkık kemiği yerine oturtmaya, düzeltmeye veya açık kırıkta kemiği içeri itmeye çalışmayın.</span><span class="en"><strong>Never Do This:</strong> Never attempt to realign a broken or dislocated bone or push an exposed bone back in.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sekme 6 -->
+          <div class="panel" id="p6">
+            <div class="panel-gorsel">
+              <img src="img/bayilma.jpg" alt="Bayılma ve şok pozisyonu şeması" loading="lazy">
+              <p><span class="tr">Bayılan ve solunumu normal olan kişinin ayakları 30 cm yukarı kaldırılır.</span><span class="en">Elevate legs 30 cm for a fainted person who is breathing normally.</span></p>
+              <div class="video-alani" data-video="-QyeQ0DKdek" data-baslik="Türk Kızılay - Bayılmalarda İlk Yardım"></div>
+            </div>
+            <div class="panel-icerik">
+              <h3><span class="tr">Bayılma ve Bilinç Kaybında İlk Yardım</span><span class="en">First Aid for Fainting &amp; Unconsciousness</span></h3>
+              <p><span class="tr">Önce solunumu kontrol edin; kısa süreli bayılmada beyne kan akışını destekleyin.</span><span class="en">Check breathing first; support blood flow to the brain during fainting.</span></p>
+              <ol class="timeline">
+                <li><time><span class="tr">1. Adım</span><span class="en">Step 1</span></time><p><span class="tr">Kişiyi düz zemine sırtüstü yatırın, çevredeki kalabalığı uzaklaştırıp ortamı havalandırın.</span><span class="en">Lay the person flat on their back, clear the crowd, and provide fresh air.</span></p></li>
+                <li><time><span class="tr">2. Adım</span><span class="en">Step 2</span></time><p><span class="tr">Sıkan yaka, kravat ve kemer gibi giysileri gevşetin; solunumunu kontrol edin.</span><span class="en">Loosen tight collars, ties, and belts; verify normal breathing.</span></p></li>
+                <li><time><span class="tr">3. Adım</span><span class="en">Step 3</span></time><p><span class="tr">Solunumu normalse ve kusma yoksa ayaklarını yaklaşık 30 cm yukarı kaldırın (şok pozisyonu).</span><span class="en">If breathing normally with no vomiting, elevate their legs about 30 cm.</span></p></li>
+                <li><time><span class="tr">4. Adım</span><span class="en">Step 4</span></time><p><span class="tr">Kusma varsa veya bilinç açılmıyorsa yan yatırın (koma pozisyonu) ve 112'yi arayın.</span><span class="en">If vomiting or remaining unresponsive, place in the side recovery position and call 112.</span></p></li>
+              </ol>
+              <div class="alert error">
+                <span class="icon" aria-hidden="true">!</span>
+                <p><span class="tr"><strong>Asla Yapmayın:</strong> Kolonya koklatmayın, yüzüne su çarpmayın, tokat atmayın ve tam ayılmadan su içirmeyin.</span><span class="en"><strong>Never Do This:</strong> Do not use cologne, splash water, slap their face, or give drinks before full recovery.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sekme 7 -->
+          <div class="panel" id="p7">
+            <div class="panel-gorsel">
+              <img src="img/suni.jpg" alt="Suni teneffüs uygulama şeması" loading="lazy">
+              <p><span class="tr">Baş-çene pozisyonuyla hava yolu açılır, burun kapatılarak 1 saniyelik 2 soluk verilir.</span><span class="en">Open the airway with head-tilt chin-lift, pinch the nose, and give 2 breaths of 1 second each.</span></p>
+              <div class="video-alani" data-video="pXt_Rc7HOAg" data-baslik="Türk Kızılay - Temel Yaşam Desteği ve Suni Solunum"></div>
+            </div>
+            <div class="panel-icerik">
+              <h3><span class="tr">Suni Teneffüs (Yapay Solunum)</span><span class="en">Rescue Breathing (Artificial Respiration)</span></h3>
+              <p><span class="tr">Temel yaşam desteğinde her 30 göğüs basısının ardından eğitimli kişilerce 2 kurtarıcı soluk verilir.</span><span class="en">During CPR, trained rescuers deliver 2 rescue breaths after every 30 chest compressions.</span></p>
+              <ol class="timeline">
+                <li><time><span class="tr">1. Adım</span><span class="en">Step 1</span></time><p><span class="tr">Kişiyi düz zemine sırtüstü yatırın; bir el alında, diğer el çene altında olacak şekilde baş-çene pozisyonu verin.</span><span class="en">Lay flat on their back and open the airway using the head-tilt, chin-lift maneuver.</span></p></li>
+                <li><time><span class="tr">2. Adım</span><span class="en">Step 2</span></time><p><span class="tr">Alındaki elinizin baş ve işaret parmaklarıyla hastanın burnunu tamamen kapatın.</span><span class="en">Pinch the nostrils firmly closed with the thumb and index finger of your forehead hand.</span></p></li>
+                <li><time><span class="tr">3. Adım</span><span class="en">Step 3</span></time><p><span class="tr">Normal bir nefes alıp ağzınızı hastanın ağzını kapatacak şekilde yerleştirin ve 1 saniye boyunca üfleyin.</span><span class="en">Take a normal breath, seal your mouth over theirs, and blow steadily for about 1 second.</span></p></li>
+                <li><time><span class="tr">4. Adım</span><span class="en">Step 4</span></time><p><span class="tr">Göğüs kafesinin yükselip indiğini gözlemleyin; aynı şekilde ikinci soluğu verip göğüs basısına dönün.</span><span class="en">Watch the chest rise and fall, give a second breath, then immediately resume compressions.</span></p></li>
+              </ol>
+              <div class="alert error">
+                <span class="icon" aria-hidden="true">!</span>
+                <p><span class="tr"><strong>Asla Yapmayın:</strong> Göğsü aşırı şişirecek kadar çok sert ve hızlı üflemeyin; eğitimli değilseniz kesintisiz göğüs basısı (ellerle CPR) uygulayın.</span><span class="en"><strong>Never Do This:</strong> Do not blow forcefully or rapidly; if untrained, perform continuous hands-only chest compressions.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sekme 8 -->
+          <div class="panel" id="p8">
+            <div class="panel-gorsel">
+              <img src="img/zehirlenme.jpg" alt="Zehirlenmede ilk yardım şeması" loading="lazy">
+              <p><span class="tr">Zehirlenmede vakit kaybetmeden 112 Acil veya 114 UZEM aranır; kişi kusturulmaz.</span><span class="en">In poisoning, call 112 or Poison Control immediately; never induce vomiting.</span></p>
+              <div class="video-alani" data-video="qCg8nJUCnUA" data-baslik="Türk Kızılay - Zehirlenme Anında İlk Yardım"></div>
+            </div>
+            <div class="panel-icerik">
+              <h3><span class="tr">Zehirlenmelerde İlk Yardım</span><span class="en">First Aid for Poisoning</span></h3>
+              <p><span class="tr">Zehirlenme sindirim, solunum veya deri yoluyla gelişebilir; maddenin türüne göre doğru ilk adım hayati önem taşır.</span><span class="en">Poisoning can occur by ingestion, inhalation, or skin contact; proper early action is vital.</span></p>
+              <ol class="timeline">
+                <li><time><span class="tr">1. Adım</span><span class="en">Step 1</span></time><p><span class="tr">Önce kendi güvenliğinizi sağlayın; gaz veya duman zehirlenmesinde ortamı havalandırıp kişiyi hemen temiz havaya çıkarın.</span><span class="en">Ensure scene safety first; for gas or smoke inhalation, ventilate and move the person to fresh air immediately.</span></p></li>
+                <li><time><span class="tr">2. Adım</span><span class="en">Step 2</span></time><p><span class="tr">112 Acil Çağrı Merkezi'ni veya 114 Ulusal Zehir Danışma Merkezi'ni (UZEM) arayın.</span><span class="en">Call 112 Emergency Services or 114 National Poison Information Center immediately.</span></p></li>
+                <li><time><span class="tr">3. Adım</span><span class="en">Step 3</span></time><p><span class="tr">Alınan maddenin adını, ambalajını, yaklaşık miktarını ve alınma saatini sağlık ekibine bildirin.</span><span class="en">Report the substance name, packaging, approximate amount, and time of exposure to emergency responders.</span></p></li>
+                <li><time><span class="tr">4. Adım</span><span class="en">Step 4</span></time><p><span class="tr">Bilinç açıksa kişiyi sakin tutun; bilinç kapalı ama solunum varsa yan yatırın (koma pozisyonu), solunum yoksa CPR'a başlayın.</span><span class="en">Keep them calm if awake; if unconscious and breathing, use the recovery position; if not breathing, start CPR.</span></p></li>
+              </ol>
+              <div class="bebek-not">
+                <h4><span class="tr">Zehirlenme Yoluna Göre Öncelikli İlk Yardım</span><span class="en">Priority Care by Route of Poisoning</span></h4>
+                <ul>
+                  <li><span class="tr"><strong>Sindirim Yoluyla (İlaç, temizlik maddesi, bozuk gıda):</strong> Ağız içi suyla çalkalanır, <strong>asla kusturulmaz</strong>, ürün ambalajı saklanarak 112 / 114 aranır.</span><span class="en"><strong>Ingestion (Drugs, chemicals, spoiled food):</strong> Rinse mouth gently, <strong>never induce vomiting</strong>, keep the container, and call 112 / 114.</span></li>
+                  <li><span class="tr"><strong>Solunum Yoluyla (Doğalgaz, karbonmonoksit, duman):</strong> Elektrik düğmesine dokunulmadan kapı/pencere açılır, kişi derhal temiz havaya çıkarılır.</span><span class="en"><strong>Inhalation (Gas, carbon monoxide, smoke):</strong> Do not touch light switches, ventilate, and move the person to fresh air immediately.</span></li>
+                  <li><span class="tr"><strong>Deri Yoluyla (Kimyasal teması):</strong> Kirlenen giysiler eldivenle çıkarılır, temas eden bölge 15–20 dakika bol akan suyla yıkanır.</span><span class="en"><strong>Skin Contact (Chemical splash):</strong> Remove contaminated clothing safely and rinse the skin under plenty of running water for 15–20 minutes.</span></li>
+                </ul>
+              </div>
+              <div class="alert error">
+                <span class="icon" aria-hidden="true">!</span>
+                <p><span class="tr"><strong>Asla Yapmayın:</strong> Yakıcı madde, kimyasal veya ilaç zehirlenmesinde kişiyi kesinlikle kusturmayın; süt, yoğurt veya tuzlu su içirmeyin.</span><span class="en"><strong>Never Do This:</strong> Never induce vomiting or give milk, yogurt, or saltwater in chemical, caustic, or drug poisoning.</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GÖRSEL GALERİ VE BÜYÜK ÖNİZLEME (14-galeri-onizleme) -->
+        <h3 id="galeri" class="galeri-baslik">
+          <span class="tr">Görsel Müdahale Galerisi (Büyütmek için üzerine gelin)</span>
+          <span class="en">Visual Diagram Gallery (Hover to enlarge)</span>
+        </h3>
+        <div class="gallery">
+          <a class="item" href="img/heimlich.jpg" target="_blank"><img class="thumb" src="img/heimlich.jpg" alt="Heimlich manevrası görseli" loading="lazy"><span class="preview"><img class="big" src="img/heimlich.jpg" alt="" loading="lazy"></span></a>
+          <a class="item" href="img/cpr.jpg" target="_blank"><img class="thumb" src="img/cpr.jpg" alt="CPR kalp masajı görseli" loading="lazy"><span class="preview"><img class="big" src="img/cpr.jpg" alt="" loading="lazy"></span></a>
+          <a class="item" href="img/yanik.jpg" target="_blank"><img class="thumb" src="img/yanik.jpg" alt="Yanık müdahalesi görseli" loading="lazy"><span class="preview"><img class="big" src="img/yanik.jpg" alt="" loading="lazy"></span></a>
+          <a class="item" href="img/kanama.jpg" target="_blank"><img class="thumb" src="img/kanama.jpg" alt="Kanama kontrolü görseli" loading="lazy"><span class="preview"><img class="big" src="img/kanama.jpg" alt="" loading="lazy"></span></a>
+          <a class="item" href="img/kirik.jpg" target="_blank"><img class="thumb" src="img/kirik.jpg" alt="Kırık sabitleme görseli" loading="lazy"><span class="preview"><img class="big" src="img/kirik.jpg" alt="" loading="lazy"></span></a>
+          <a class="item" href="img/bayilma.jpg" target="_blank"><img class="thumb" src="img/bayilma.jpg" alt="Bayılma şok pozisyonu görseli" loading="lazy"><span class="preview"><img class="big" src="img/bayilma.jpg" alt="" loading="lazy"></span></a>
+          <a class="item" href="img/suni2.jpg" target="_blank"><img class="thumb" src="img/suni2.jpg" alt="Suni teneffüs görseli" loading="lazy"><span class="preview"><img class="big" src="img/suni2.jpg" alt="" loading="lazy"></span></a>
+          <a class="item" href="img/zehirlenme.jpg" target="_blank"><img class="thumb" src="img/zehirlenme.jpg" alt="Zehirlenme ilk yardım görseli" loading="lazy"><span class="preview"><img class="big" src="img/zehirlenme.jpg" alt="" loading="lazy"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2: İNTERAKTİF ARAÇLAR (ACİL DURUM ASİSTANI + CANLI CPR METRONOMU) -->
+    <section id="araclar" class="bolum alt-zemin">
+      <div class="kapsayici">
+        <div class="baslik">
+          <h2><span class="tr">İnteraktif İlk Yardım Araçları</span><span class="en">Interactive First Aid Tools</span></h2>
+          <p><span class="tr">Örnek senaryolar üzerinden temel ilk yardım adımlarını inceleyin, sesli dinleyin ve kalp masajı ritmini canlı metronom ile takip edin.</span><span class="en">Review essential first aid steps through sample scenarios, listen aloud, and follow chest compression rhythm with the live CPR metronome.</span></p>
+        </div>
+
+        <div class="arac-grid">
+          <!-- Etkileşimli İlk Yardım Rehberi -->
+          <article class="arac-kart">
+            <div class="arac-ust">
+              <span class="arac-etiket acil"><span class="tr">Adım Adım + Sesli Okuma</span><span class="en">Step-by-Step + Voice</span></span>
+            </div>
+            <h3><span class="tr">Etkileşimli İlk Yardım Rehberi</span><span class="en">Interactive First Aid Guide</span></h3>
+            <p class="arac-aciklama"><span class="tr">Karşılaştığınız duruma ilişkin bilgilendirme amaçlı temel ilk yardım adımlarını inceleyin. Gerçek acil durumlarda derhal 112'yi arayın.</span><span class="en">Explore general informational first aid steps for sample scenarios. In real emergencies, always call 112 immediately.</span></p>
+            <div id="asistanKutu" class="asistan-kutu" aria-live="polite"></div>
+          </article>
+
+          <!-- Canlı CPR Ritim Metronomu -->
+          <article class="arac-kart">
+            <div class="arac-ust">
+              <span class="arac-etiket"><span class="tr">100–120 Bası / Dakika</span><span class="en">100–120 Beats / Min</span></span>
+            </div>
+            <h3><span class="tr">Canlı CPR Ritim Metronomu</span><span class="en">Live CPR Rhythm Metronome</span></h3>
+            <p class="arac-aciklama"><span class="tr">Yetişkin temel yaşam desteğinde önerilen dakikada 100–120 göğüs basısı ritmini görsel ve sesli olarak takip edin.</span><span class="en">Follow the recommended 100–120 compressions per minute rhythm with visual and audio cues.</span></p>
+
+            <div class="cpr-alan">
+              <div id="cprHalka" class="cpr-halka">
+                <span id="cprSayi" class="cpr-sayi">0 / 30</span>
+                <span class="cpr-alt-etiket"><span class="tr">Göğüs Basısı</span><span class="en">Compressions</span></span>
+              </div>
+              <p id="cprDurum" class="cpr-durum" aria-live="polite">
+                <span class="tr">Başlat'a basarak 100–120 BPM kalp masajı ritmini takip edin.</span>
+                <span class="en">Press Start to follow the 100–120 BPM chest compression rhythm.</span>
+              </p>
+              <div class="cpr-hizlar" role="group" aria-label="BPM hızı">
+                <button type="button" class="cpr-hiz-btn" data-bpm="100">100 BPM</button>
+                <button type="button" class="cpr-hiz-btn aktif" data-bpm="110">110 BPM</button>
+                <button type="button" class="cpr-hiz-btn" data-bpm="120">120 BPM</button>
+              </div>
+              <div class="cpr-kontroller">
+                <button type="button" id="cprBaslat" class="btn"><span class="tr">▶ Ritmi Başlat</span><span class="en">▶ Start Rhythm</span></button>
+                <button type="button" id="cprSifirla" class="btn ikincil"><span class="tr">Sıfırla ↺</span><span class="en">Reset ↺</span></button>
+              </div>
+              <label class="cpr-ses-label">
+                <input type="checkbox" id="cprSes" checked>
+                <span class="tr">Sesli ritim uyarısı açık</span>
+                <span class="en">Audio beat click enabled</span>
+              </label>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: FİLTRELENEBİLİR DÖNER KARTLAR (SADECE TIKLAYINCA DÖNER) -->
+    <section id="kartlar" class="bolum">
+      <div class="kapsayici">
+        <div class="baslik">
+          <h2><span class="tr">Doğru Bilinen Yanlışlar — Döner Kartlar</span><span class="en">Common Myths — Flip Flashcards</span></h2>
+          <p><span class="tr">İlk yardımda sık yapılan hataları kategoriye göre seçin; doğru bilgiyi görmek için karta tıklayın.</span><span class="en">Filter common first aid myths by topic and click any card to reveal the right action.</span></p>
+        </div>
+
+        <div class="board">
+          <input type="radio" name="f" id="f-all" checked><label for="f-all"><span class="tr">Tümü</span><span class="en">All</span></label>
+          <input type="radio" name="f" id="f-solunum"><label for="f-solunum"><span class="tr">Solunum &amp; CPR</span><span class="en">Airway &amp; CPR</span></label>
+          <input type="radio" name="f" id="f-yanik"><label for="f-yanik"><span class="tr">Yanık &amp; Kırık</span><span class="en">Burns &amp; Injury</span></label>
+          <input type="radio" name="f" id="f-kanama"><label for="f-kanama"><span class="tr">Kanama &amp; Bayılma</span><span class="en">Bleeding &amp; Fainting</span></label>
+
+          <div class="cards">
+            <label class="flip" tabindex="0" data-cat="yanik">
+              <input type="checkbox">
+              <span class="inner">
+                <span class="face front">
+                  <span class="tag"><span class="tr">Yanık</span><span class="en">Burns</span></span>
+                  <span class="soru-metin"><span class="tr">Yanık bölgesine diş macunu veya yoğurt sürmek doğru mudur?</span><span class="en">Is it safe to put toothpaste or yogurt on a burn?</span></span>
+                  <span class="ipucu"><span class="tr">Cevap için tıklayın ↻</span><span class="en">Click for answer ↻</span></span>
+                </span>
+                <span class="face back">
+                  <span class="tag"><span class="tr">Yanlış</span><span class="en">False</span></span>
+                  <span>
+                    <span class="cevap-baslik"><span class="tr">Kesinlikle sürülmemelidir.</span><span class="en">Never apply them.</span></span>
+                    <span class="cevap-metin"><span class="tr">Isıyı deride hapseder ve enfeksiyon riskini artırır. Sadece 15–20 dk serin akan su uygulanır.</span><span class="en">They trap heat and raise infection risk. Use cool running water for 15–20 minutes.</span></span>
+                  </span>
+                  <span class="ipucu"><span class="tr">Tekrar tıklayarak çevirin ↺</span><span class="en">Click again to flip back ↺</span></span>
+                </span>
+              </span>
+            </label>
+
+            <label class="flip" tabindex="0" data-cat="kanama">
+              <input type="checkbox">
+              <span class="inner">
+                <span class="face front">
+                  <span class="tag"><span class="tr">Kanama</span><span class="en">Bleeding</span></span>
+                  <span class="soru-metin"><span class="tr">Burun kanamasında baş geriye mi yoksa hafifçe öne mi eğilmelidir?</span><span class="en">During a nosebleed, should the head tilt backward or slightly forward?</span></span>
+                  <span class="ipucu"><span class="tr">Cevap için tıklayın ↻</span><span class="en">Click for answer ↻</span></span>
+                </span>
+                <span class="face back">
+                  <span class="tag"><span class="tr">Öne Eğilir</span><span class="en">Lean Forward</span></span>
+                  <span>
+                    <span class="cevap-baslik"><span class="tr">Hafifçe öne eğilmelidir.</span><span class="en">Tilt slightly forward.</span></span>
+                    <span class="cevap-metin"><span class="tr">Geriye eğmek kanın genze akmasına yol açar. Burun kanatlarına 5–10 dk baskı yapılır.</span><span class="en">Tilting back sends blood down the throat. Pinch the soft nose for 5–10 minutes.</span></span>
+                  </span>
+                  <span class="ipucu"><span class="tr">Tekrar tıklayarak çevirin ↺</span><span class="en">Click again to flip back ↺</span></span>
+                </span>
+              </span>
+            </label>
+
+            <label class="flip" tabindex="0" data-cat="solunum">
+              <input type="checkbox">
+              <span class="inner">
+                <span class="face front">
+                  <span class="tag"><span class="tr">Solunum</span><span class="en">Airway</span></span>
+                  <span class="soru-metin"><span class="tr">Bilinci kapalı ama normal solunumu olan kişiye hangi pozisyon verilir?</span><span class="en">Which position is used for an unconscious person who is breathing normally?</span></span>
+                  <span class="ipucu"><span class="tr">Cevap için tıklayın ↻</span><span class="en">Click for answer ↻</span></span>
+                </span>
+                <span class="face back">
+                  <span class="tag"><span class="tr">Koma Pozisyonu</span><span class="en">Recovery Position</span></span>
+                  <span>
+                    <span class="cevap-baslik"><span class="tr">Yarı Yüzükoyun Yan Yatış</span><span class="en">Side-Lying Recovery Position</span></span>
+                    <span class="cevap-metin"><span class="tr">Dilin geriye kaçmasını ve olası kusmada soluk borusunun tıkanmasını önler.</span><span class="en">Prevents the tongue from blocking the airway and allows fluids to drain safely.</span></span>
+                  </span>
+                  <span class="ipucu"><span class="tr">Tekrar tıklayarak çevirin ↺</span><span class="en">Click again to flip back ↺</span></span>
+                </span>
+              </span>
+            </label>
+
+            <label class="flip" tabindex="0" data-cat="solunum">
+              <input type="checkbox">
+              <span class="inner">
+                <span class="face front">
+                  <span class="tag">CPR</span>
+                  <span class="soru-metin"><span class="tr">Yetişkinlerde kalp masajı ve suni solunum oranı nedir?</span><span class="en">What is the ratio of chest compressions to breaths in adult CPR?</span></span>
+                  <span class="ipucu"><span class="tr">Cevap için tıklayın ↻</span><span class="en">Click for answer ↻</span></span>
+                </span>
+                <span class="face back">
+                  <span class="tag">30 : 2</span>
+                  <span>
+                    <span class="cevap-baslik"><span class="tr">30 Göğüs Basısı / 2 Soluk</span><span class="en">30 Compressions : 2 Breaths</span></span>
+                    <span class="cevap-metin"><span class="tr">Dakikada 100–120 bası hızında, 5 cm derinlikte ritmik olarak uygulanır.</span><span class="en">Applied rhythmically at 100–120/min to a depth of about 5 cm.</span></span>
+                  </span>
+                  <span class="ipucu"><span class="tr">Tekrar tıklayarak çevirin ↺</span><span class="en">Click again to flip back ↺</span></span>
+                </span>
+              </span>
+            </label>
+
+            <label class="flip" tabindex="0" data-cat="yanik">
+              <input type="checkbox">
+              <span class="inner">
+                <span class="face front">
+                  <span class="tag"><span class="tr">Kırık</span><span class="en">Fracture</span></span>
+                  <span class="soru-metin"><span class="tr">Kırık şüphesi olan bir uzuv düzeltilmeye çalışılır mı?</span><span class="en">Should a suspected broken limb be pushed back into place?</span></span>
+                  <span class="ipucu"><span class="tr">Cevap için tıklayın ↻</span><span class="en">Click for answer ↻</span></span>
+                </span>
+                <span class="face back">
+                  <span class="tag"><span class="tr">Hayır</span><span class="en">No</span></span>
+                  <span>
+                    <span class="cevap-baslik"><span class="tr">Bulunduğu pozisyonda sabitlenir.</span><span class="en">Immobilize as found.</span></span>
+                    <span class="cevap-metin"><span class="tr">Düzeltmeye çalışmak kemik uçlarının damar ve sinirlere zarar vermesine yol açar.</span><span class="en">Trying to realign it can damage surrounding blood vessels and nerves.</span></span>
+                  </span>
+                  <span class="ipucu"><span class="tr">Tekrar tıklayarak çevirin ↺</span><span class="en">Click again to flip back ↺</span></span>
+                </span>
+              </span>
+            </label>
+
+            <label class="flip" tabindex="0" data-cat="kanama">
+              <input type="checkbox">
+              <span class="inner">
+                <span class="face front">
+                  <span class="tag"><span class="tr">Bayılma</span><span class="en">Fainting</span></span>
+                  <span class="soru-metin"><span class="tr">Bayılan ve solunumu normal olan kişiye şok pozisyonu nasıl verilir?</span><span class="en">How do you position someone who fainted and breathes normally?</span></span>
+                  <span class="ipucu"><span class="tr">Cevap için tıklayın ↻</span><span class="en">Click for answer ↻</span></span>
+                </span>
+                <span class="face back">
+                  <span class="tag"><span class="tr">30 cm Yukarı</span><span class="en">Elevate 30 cm</span></span>
+                  <span>
+                    <span class="cevap-baslik"><span class="tr">Sırtüstü yatırılıp ayaklar kaldırılır.</span><span class="en">Lay flat and raise legs 30 cm.</span></span>
+                    <span class="cevap-metin"><span class="tr">Beyne kan akışını hızlandırır; sıkan giysiler gevşetilir ve hemen su verilmez.</span><span class="en">Restores blood flow to the brain; loosen tight clothes and do not offer water immediately.</span></span>
+                  </span>
+                  <span class="ipucu"><span class="tr">Tekrar tıklayarak çevirin ↺</span><span class="en">Click again to flip back ↺</span></span>
+                </span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4: ADIM ADIM KISA TEST (6 SORU + BİTİNCE SKOR) -->
+    <section id="test" class="bolum alt-zemin">
+      <div class="kapsayici">
+        <div class="baslik">
+          <h2><span class="tr">Kısa İlk Yardım Testi</span><span class="en">Quick First Aid Quiz</span></h2>
+          <p><span class="tr">Soruları tek tek cevaplayın; yanlış cevapta doğrusunu hemen görün, tüm sorular bitince skorunuzu öğrenin.</span><span class="en">Answer one question at a time; see the right answer immediately if wrong, and view your score at the end.</span></p>
+        </div>
+
+        <div id="quizKutu" class="quiz-kart" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 5: YAKIN SAĞLIK KURUMLARI HARİTASI -->
+    <section id="harita" class="bolum">
+      <div class="kapsayici">
+        <div class="baslik">
+          <h2><span class="tr">Yakınındaki Sağlık Kurumları</span><span class="en">Health Facilities Near You</span></h2>
+          <p><span class="tr">Konum izni vererek 5 km çevrenizdeki hastane, sağlık merkezi ve eczaneleri haritada görün ve tek tıkla yol tarifi alın.</span><span class="en">Allow location access to view hospitals, health centers, and pharmacies within 5 km and get directions.</span></p>
+        </div>
+
+        <div class="harita-ust">
+          <button type="button" id="konumBtn" class="btn"><span class="tr">Konumuma Göre Göster</span><span class="en">Show Near My Location</span></button>
+          <div class="harita-lejant">
+            <span class="lejant-oge"><span class="nokta" style="background:#c81e1e"></span><span class="tr">Hastane</span><span class="en">Hospital</span></span>
+            <span class="lejant-oge"><span class="nokta" style="background:#244b85"></span><span class="tr">Sağlık Merkezi</span><span class="en">Health Center</span></span>
+            <span class="lejant-oge"><span class="nokta" style="background:#ca8a04"></span><span class="tr">Muayenehane</span><span class="en">Clinic</span></span>
+            <span class="lejant-oge"><span class="nokta" style="background:#0f8a6a"></span><span class="tr">Eczane</span><span class="en">Pharmacy</span></span>
+          </div>
+        </div>
+
+        <p class="harita-gizlilik">
+          <span class="tr">Gizlilik notu: Konum bilginiz yalnızca tarayıcınızda anlık harita gösterimi için kullanılır; hiçbir sunucuda kaydedilmez veya paylaşılmaz.</span>
+          <span class="en">Privacy note: Your location is used solely in your browser to display nearby facilities and is never stored on any server.</span>
+        </p>
+        <p id="durum" aria-live="polite"></p>
+        <div id="map" hidden></div>
+        <ul id="kurumlar"></ul>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 6: SIK SORULAN SORULAR (09-accordion) -->
+    <section id="sss" class="bolum alt-zemin">
+      <div class="kapsayici">
+        <div class="baslik">
+          <h2><span class="tr">Sık Sorulan Sorular</span><span class="en">Frequently Asked Questions</span></h2>
+          <p><span class="tr">İlk yardım uygulamalarıyla ilgili temel merak edilenler ve doğru bilinen yanlışlar.</span><span class="en">Essential answers about everyday first aid situations and common myths.</span></p>
+        </div>
+
+        <div class="faq">
+          <details name="faq" open>
+            <summary><span class="tr">İlk yardım ile acil tedavi arasındaki fark nedir?</span><span class="en">What is the difference between first aid and emergency treatment?</span></summary>
+            <div class="content"><p><span class="tr">İlk yardım olay yerinde mevcut imkânlarla yapılan hayat kurtarıcı ilk müdahaledir. Acil tedavi ise sağlık profesyonelleri tarafından donanımlı ortamlarda uygulanır.</span><span class="en">First aid is immediate care given at the scene with available supplies, whereas emergency treatment is delivered by medical professionals with specialized equipment.</span></p></div>
+          </details>
+          <details name="faq">
+            <summary><span class="tr">Bayılan kişiye kolonya koklatmak doğru mu?</span><span class="en">Should you give cologne to someone who fainted?</span></summary>
+            <div class="content"><p><span class="tr">Hayır. Keskin kokular solunum yollarını tahriş edebilir. Ortamı havalandırmak, sıkan giysileri gevşetmek ve ayakları 30 cm kaldırmak doğrudur.</span><span class="en">No. Strong scents can irritate airways. Provide fresh air, loosen tight clothing, and elevate their legs about 30 cm.</span></p></div>
+          </details>
+          <details name="faq">
+            <summary><span class="tr">İlk yardım çantasında temel olarak neler bulunmalıdır?</span><span class="en">What basics should be in a first aid kit?</span></summary>
+            <div class="content"><p><span class="tr">Steril gazlı bez, üçgen sargı bezi, elastik bandaj, tek kullanımlık eldiven, flaster, yara bandı, küt uçlu makas ve antiseptik solüsyon mutlaka bulunmalıdır.</span><span class="en">Sterile gauze, triangular bandage, elastic wrap, disposable gloves, medical tape, plasters, blunt-tip scissors, and antiseptic solution.</span></p></div>
+          </details>
+          <details name="faq">
+            <summary><span class="tr">Turnike ne zaman uygulanır?</span><span class="en">When should a tourniquet be applied?</span></summary>
+            <div class="content"><p><span class="tr">Sadece doğrudan baskıyla durdurulamayan çok şiddetli uzuv kanamalarında veya uzuv kopmalarında son çare olarak uygulanır ve uygulama saati mutlaka not edilir.</span><span class="en">Only as a last resort for life-threatening limb bleeding that direct pressure cannot stop, or in amputations—always record the time applied.</span></p></div>
+          </details>
+          <details name="faq">
+            <summary><span class="tr">Nöbet geçiren veya bilinci kapanan kişinin ağzına bir şey konur mu?</span><span class="en">Should anything be placed in the mouth of someone having a seizure or losing consciousness?</span></summary>
+            <div class="content"><p><span class="tr">Hayır, kesinlikle konmaz. Çeneyi zorlamak veya ağza kaşık, bez gibi cisimler sokmak diş kırılmasına ve soluk borusunun tıkanmasına yol açabilir. Kişinin başını darbelerden koruyun, nöbet bitince yan yatırın (koma pozisyonu) ve 112'yi arayın.</span><span class="en">No, never put anything in their mouth. Forcing the jaw open or inserting objects can break teeth or block the airway. Protect their head from injury, roll them onto their side once safe, and call 112.</span></p></div>
+          </details>
+          <details name="faq">
+            <summary><span class="tr">112 aranırken neler söylenir?</span><span class="en">What should you say when calling 112?</span></summary>
+            <div class="content"><p><span class="tr">Kesin konum veya yakın bilinen bir nokta, yaralı/hasta sayısı, genel durumları ve yapılan müdahaleler sakin ve net biçimde aktarılır; operatör onaylamadan telefon kapatılmaz.</span><span class="en">Clearly state the exact location or nearest landmark, number of injured people, their condition, and any first aid already given; do not hang up until the operator confirms.</span></p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 7: RESMİ KAYNAKLAR VE YASAL UYARI -->
+    <section id="kaynaklar" class="bolum">
+      <div class="kapsayici">
+        <div class="baslik">
+          <h2><span class="tr">Resmi Kaynaklar &amp; Yasal Bilgilendirme</span><span class="en">Official Sources &amp; Legal Disclaimer</span></h2>
+          <p><span class="tr">Bu sitedeki tüm ilk yardım bilgileri ulusal ve uluslararası resmi sağlık kılavuzları esas alınarak hazırlanmıştır.</span><span class="en">All first aid content on this site is prepared based on official national and international health guidelines.</span></p>
+        </div>
+
+        <div class="kaynak-grid">
+          <article class="kaynak-kart">
+            <div>
+              <h3><span class="tr">T.C. Sağlık Bakanlığı</span><span class="en">Republic of Türkiye Ministry of Health</span></h3>
+              <p><span class="tr">Acil Sağlık Hizmetleri Genel Müdürlüğü temel ilk yardım yönetmeliği ve bilgilendirme kılavuzları.</span><span class="en">General Directorate of Emergency Health Services first aid regulations and guidelines.</span></p>
+            </div>
+            <a href="https://acil.saglik.gov.tr" target="_blank" rel="noopener noreferrer">acil.saglik.gov.tr →</a>
+          </article>
+
+          <article class="kaynak-kart">
+            <div>
+              <h3><span class="tr">Türk Kızılay İlk Yardım</span><span class="en">Turkish Red Crescent First Aid</span></h3>
+              <p><span class="tr">Yetişkin ve bebek temel yaşam desteği, tam tıkanma, yanık, kırık ve kanama resmi eğitim videoları ile rehber içerikleri.</span><span class="en">Official training videos and guides on adult &amp; infant CPR, choking, burns, fractures, and bleeding control.</span></p>
+            </div>
+            <a href="https://www.ilkyardim.org.tr" target="_blank" rel="noopener noreferrer">ilkyardim.org.tr →</a>
+          </article>
+
+          <article class="kaynak-kart">
+            <div>
+              <h3><span class="tr">Avrupa Resüsitasyon Konseyi (ERC)</span><span class="en">European Resuscitation Council (ERC)</span></h3>
+              <p><span class="tr">Temel yaşam desteği (CPR) 30:2 oranı ve dakikada 100–120 bası hızı uluslararası standartları.</span><span class="en">International standards for 30:2 Basic Life Support and 100–120/min chest compressions.</span></p>
+            </div>
+            <a href="https://cprguidelines.eu" target="_blank" rel="noopener noreferrer">cprguidelines.eu →</a>
+          </article>
+        </div>
+
+        <div class="yasal-kutu">
+          <h3><span class="tr">Yasal Uyarı ve Tıbbi Sorumluluk Reddi</span><span class="en">Legal Notice &amp; Medical Disclaimer</span></h3>
+          <p>
+            <span class="tr">HayatAni, temel ilk yardım konusunda genel bilgilendirme ve farkındalık amacıyla hazırlanmıştır; resmî bir sağlık kuruluşu değildir ve profesyonel tıbbi tanı, tedavi veya sertifikalı ilk yardım eğitiminin yerine geçmez. Yukarıdaki kurumlar yalnızca kaynak olarak referans alınmıştır. Gerçek bir acil durumda vakit kaybetmeden <strong>112 Acil Çağrı Merkezi</strong> aranmalıdır.</span>
+            <span class="en">HayatAni is prepared for general information and awareness on basic first aid; it is not an official healthcare institution and does not replace professional medical diagnosis, treatment, or certified first aid training. The organizations listed above are cited solely as reference sources. In a real emergency, always call <strong>112</strong> immediately.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ALT BİLGİ (08-footer) -->
+  <footer class="footer">
+    <section>
+      <h3><img class="logo-gif" src="img/logo.gif" alt=""> HayatAni</h3>
+      <p><span class="tr">İnteraktif ve görsel destekli ilk yardım bilgilendirme rehberi. Acil durumlarda daima 112'yi arayın.</span><span class="en">Interactive visual first aid awareness guide. Always call 112 in an emergency.</span></p>
+    </section>
+    <nav aria-label="Bölümler">
+      <h3><span class="tr">Bölümler</span><span class="en">Sections</span></h3>
+      <ul>
+        <li><a href="#rehber"><span class="tr">Görsel Rehber</span><span class="en">Visual Guide</span></a></li>
+        <li><a href="#araclar"><span class="tr">Araçlar &amp; CPR</span><span class="en">Tools &amp; CPR</span></a></li>
+        <li><a href="#kartlar"><span class="tr">Döner Kartlar</span><span class="en">Flashcards</span></a></li>
+        <li><a href="#test"><span class="tr">Kısa Test</span><span class="en">Quiz</span></a></li>
+        <li><a href="#harita"><span class="tr">Sağlık Haritası</span><span class="en">Health Map</span></a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Acil Numaralar">
+      <h3><span class="tr">Bilgilendirme</span><span class="en">Information</span></h3>
+      <ul>
+        <li><a href="#modal-112"><span class="tr">112 Acil Çağrı Rehberi</span><span class="en">112 Call Guide</span></a></li>
+        <li><a href="#sss"><span class="tr">Sık Sorulan Sorular</span><span class="en">FAQ</span></a></li>
+        <li><a href="#kaynaklar"><span class="tr">Resmi Kaynaklar</span><span class="en">Official Sources</span></a></li>
+      </ul>
+    </nav>
+    <nav aria-label="İletişim">
+      <h3><span class="tr">İletişim</span><span class="en">Contact</span></h3>
+      <ul>
+        <li><a href="mailto:hayatani.iletisim@gmail.com">hayatani.iletisim@gmail.com</a></li>
+        <li><a href="https://hayatani.org.tr">hayatani.org.tr</a></li>
+      </ul>
+    </nav>
+    <p class="copy"><span class="tr">© 2026 HayatAni. Genel bilgilendirme ve farkındalık amaçlıdır; tıbbi tedavi yerine geçmez.</span><span class="en">© 2026 HayatAni. For general information and awareness only; not a substitute for medical care.</span></p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/ekler.js"></script>
+  <script src="js/health-bg.js"></script>
+</body>
+</html>
